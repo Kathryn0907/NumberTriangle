@@ -127,7 +127,7 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
         NumberTriangle top = null;
-        java.util.List<NumberTriangle> prevRow = null;
+        ArrayList<NumberTriangle> prevRow = null;
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -146,6 +146,13 @@ public class NumberTriangle {
 
             if (top == null) {
                 top = currRow.get(0);
+            }
+
+            if (prevRow != null) {
+                for (int i = 0; i < prevRow.size(); i++) {
+                    prevRow.get(i).setLeft(currRow.get(i));
+                    prevRow.get(i).setRight(currRow.get(i+1));
+                }
             }
 
 
